@@ -1,0 +1,13 @@
+{
+  "name": "autocommit",
+  "description": "Auto git commit after every N conversation turns during Claude Code sessions. Provides checkpoint/backup safety for agent-driven code changes.",
+  "version": "1.0.0",
+  "author": {
+    "name": "zhangwei50",
+    "email": "zhangwei50@github"
+  },
+  "homepage": "https://github.com/zhangwei50/claude-autocommit",
+  "repository": "https://github.com/zhangwei50/claude-autocommit.git",
+  "license": "MIT",
+  "keywords": ["git", "autocommit", "checkpoint", "backup"]
+}
