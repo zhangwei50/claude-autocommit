@@ -74,6 +74,24 @@ if [ "$MODE" = "stop" ]; then
     exit 0
   fi
 
+  FORCE=$(python3 -c "import json,sys; d=json.load(open('$STATE_FILE')); print(d.get('force_commit', False))")
+
+  # Milestone commit: bypass counter, commit immediately
+  if [ "$FORCE" = "True" ]; then
+    COMMIT_MSG=$(python3 -c "import json,sys; d=json.load(open('$STATE_FILE')); print(d.get('pending_message', '📌【阶段提交】阶段性任务完成'))")
+    git add -A
+    git commit -m "$COMMIT_MSG" || true
+    python3 -c "
+import json
+state = json.load(open('$STATE_FILE'))
+state['counter'] = 0
+state['force_commit'] = False
+state.pop('pending_message', None)
+json.dump(state, open('$STATE_FILE', 'w'), indent=2)
+"
+    exit 0
+  fi
+
   COUNTER=$(python3 -c "import json,sys; d=json.load(open('$STATE_FILE')); print(d.get('counter', 0))")
   TRIGGER=$(python3 -c "import json,sys; d=json.load(open('$STATE_FILE')); print(d.get('trigger_turns', 5))")
 
