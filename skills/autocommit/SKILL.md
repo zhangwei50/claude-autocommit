@@ -44,16 +44,13 @@ When a task phase is complete — either the user tells you ("这个阶段完成
 The Stop hook will commit immediately (bypassing counter) and reset state. After the commit, counter restarts from 0.
 
 **Detection signals — user explicitly says:**
-- "这个阶段完成了" / "这个模块搞定了" / "这个功能做好了"
-- "这部分做完了" / "这个需求完成了" / "这一步结束了"
-- "阶段性任务完成" / "这个环节 OK 了" / "搞定了"
-- "完成了" / "做完了" / "好了" (in context of a wrapped-up task phase)
-- English equivalents: "this phase is done", "this module is complete", "this feature is finished", "milestone reached", "wrap this up"
+- "这个阶段完成了" / "这个功能做好了" / "这个需求完成了"
+- "这一步结束了" / "阶段性任务完成"
+- English equivalents: "this phase is done", "this module is complete", "this feature is finished", "milestone reached"
 
 **Detection signals — agent auto-detects:**
 - All tasks in a TaskCreate checklist are marked done
 - A plan/spec phase is clearly wrapped up
-- User's last message indicates completion (e.g., "go", "proceed", "下一步") AND all planned work is done
 
 ## Red Flags
 

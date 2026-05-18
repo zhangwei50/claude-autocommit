@@ -55,8 +55,8 @@ Changes since last commit:
 ```
 
 Trigger signals — user says:
-- "this phase is done" / "this module is complete" / "this feature is finished"
-- "这个阶段完成了" / "这个模块完成了" / "这个功能做好了"
+- "this phase is done" / "this module is complete" / "this feature is finished" / "milestone reached"
+- "这个阶段完成了" / "这个功能做好了" / "这个需求完成了" / "这一步结束了" / "阶段性任务完成"
 - Or agent detects all tasks in a checklist are marked done
 
 ---
@@ -112,7 +112,6 @@ echo '{"counter": 0, "trigger_turns": 5}' > .claude/autocommit-state.json
 ```
 
 触发信号 — 用户说出：
-- "这个阶段完成了" / "这个模块搞定了" / "这个功能做好了"
-- "这部分做完了" / "这个需求完成了" / "这一步结束了"
-- "阶段性任务完成" / "这个环节 OK 了"
+- "这个阶段完成了" / "这个功能做好了" / "这个需求完成了"
+- "这一步结束了" / "阶段性任务完成"
 - 或 agent 检测到任务清单全部打勾
